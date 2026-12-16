@@ -1,3 +1,4 @@
+import { themeForScreen } from "./audio/music";
 import { fetchPokemonBatch, isCached } from "./services/pokeapi";
 import { WS_URL } from "./config";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -238,24 +239,13 @@ export default function App() {
   const wsRef = useRef(null);
   const logRef = useRef(null);
 
-  // ── Music ─────────────────────────────────────────────────
+  // ── Music (screen → theme mapping lives in audio/music.ts) ──
+  const musicFor = (s) => themeForScreen(s, { winner, storyBattle, legendary: eMon?.legendary });
   useEffect(() => {
     if (!musicStarted.current || !musicOn) return;
-    if (screen === MODES.HOME) AUDIO.play("home");
-    else if (screen === MODES.SHOP) AUDIO.play("shop");
-    else if (screen === MODES.TEAM) AUDIO.play("team");
-    else if (screen === MODES.HEAL) AUDIO.play("heal");
-    else if (
-      screen === MODES.SELECT ||
-      screen === MODES.UNLOCK ||
-      screen === MODES.STARTER ||
-      screen === MODES.STORY
-    )
-      AUDIO.play("select");
-    else if (screen === MODES.HISTORY) AUDIO.play("home");
-    else if (screen === MODES.BATTLE || screen === MODES.MP || screen === MODES.WAIT) AUDIO.play("battle");
-    else if (screen === MODES.OVER) AUDIO.play(winner === "player" ? "victory" : "defeat");
-  }, [screen, winner, musicOn]);
+    AUDIO.play(musicFor(screen));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen, winner, musicOn, storyBattle, eMon?.legendary]);
 
   // Clean up ALL guest data on app load
   useEffect(() => {
@@ -293,9 +283,7 @@ export default function App() {
     const tryPlay = () => {
       if (musicStarted.current) return;
       musicStarted.current = true;
-      if (screen === MODES.HOME || screen === MODES.CHAR) AUDIO.play("home");
-      else if (screen === MODES.BATTLE) AUDIO.play("battle");
-      else AUDIO.play("home");
+      AUDIO.play(musicFor(screen));
     };
     // Browsers block audio until user interacts — listen for first interaction
     const onFirst = () => {
@@ -1438,7 +1426,7 @@ export default function App() {
             setScreen(MODES.STARTER);
             setTimeout(() => {
               musicStarted.current = true;
-              if (musicOn) AUDIO.play("select");
+              if (musicOn) AUDIO.play("title");
             }, 200);
             return;
           }
@@ -1453,7 +1441,7 @@ export default function App() {
           }
           setTimeout(() => {
             musicStarted.current = true;
-            if (musicOn) AUDIO.play("home");
+            if (musicOn) AUDIO.play(savedStarter ? "home" : "title");
           }, 200);
         }}
         onBack={profile?.isGuest && starterPokemon ? () => setScreen(MODES.HOME) : null}
@@ -1681,13 +1669,12 @@ export default function App() {
                   setAnim(null);
                   setWinner(null);
                   setScreen(MODES.SELECT);
-                  if (musicOn && musicStarted.current) AUDIO.play("select");
+                  if (musicOn && musicStarted.current) AUDIO.play("explore");
                 } else if (screen === MODES.UNLOCK) {
                   setScreen(MODES.HOME);
                   if (musicOn && musicStarted.current) setTimeout(() => AUDIO.play("home"), 80);
                 } else {
                   AUDIO.stop();
-                  AUDIO.theme = null;
                   setScreen(MODES.HOME);
                   if (musicOn && musicStarted.current) setTimeout(() => AUDIO.play("home"), 80);
                 }
@@ -1742,7 +1729,6 @@ export default function App() {
               onClick={(e) => {
                 e.stopPropagation();
                 AUDIO.stop();
-                AUDIO.theme = null;
                 setScreen(MODES.HOME);
                 setBusy(false);
                 setAnim(null);
@@ -1830,8 +1816,7 @@ export default function App() {
               const n = !musicOn;
               setMusicOn(n);
               if (!n) AUDIO.stop();
-              else if (musicStarted.current)
-                AUDIO.play(screen === MODES.BATTLE || screen === MODES.MP ? "battle" : "home");
+              else if (musicStarted.current) AUDIO.play(musicFor(screen));
             }}
             className="btn"
             style={{
@@ -2080,7 +2065,6 @@ export default function App() {
               onClick={() => {
                 localStorage.removeItem("pkmn_active_session");
                 AUDIO.stop();
-                AUDIO.theme = null;
                 setProfile(null);
                 setScreen(MODES.CHAR);
                 setStarterPokemon(null);
