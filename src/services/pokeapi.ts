@@ -83,9 +83,20 @@ export async function fetchPokemon(id: number): Promise<Pokemon | null> {
   }
 }
 
-/** Fetch many Pokémon in parallel; failed ids are dropped. */
-export async function fetchPokemonBatch(ids: number[]): Promise<Pokemon[]> {
-  const results = await Promise.all(ids.map(fetchPokemon));
+/** Fetch many Pokémon in parallel; failed ids are dropped. `onProgress` fires as each one settles. */
+export async function fetchPokemonBatch(
+  ids: number[],
+  onProgress?: (done: number, total: number) => void,
+): Promise<Pokemon[]> {
+  let done = 0;
+  const results = await Promise.all(
+    ids.map((id) =>
+      fetchPokemon(id).then((p) => {
+        onProgress?.(++done, ids.length);
+        return p;
+      }),
+    ),
+  );
   persistCache();
   return results.filter((p): p is Pokemon => p !== null);
 }
