@@ -95,3 +95,14 @@ select option {
   background: #0a0a1a;
   color: #ccc;
 }
+
+/* Sprites: transparent, never selectable/draggable, and no broken-image box */
+img {
+  border: 0;
+  background: transparent;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+img[data-broken] {
+  visibility: hidden;
+}

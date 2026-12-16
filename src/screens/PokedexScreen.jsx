@@ -282,9 +282,7 @@ export function PokedexScreen({ allPokemon, unlockedIds, starterPokemon, onClose
                     height: 52,
                     imageRendering: "pixelated",
                     objectFit: "contain",
-                    filter: isOwned
-                      ? "drop-shadow(0 2px 4px rgba(0,0,0,0.4))"
-                      : "brightness(0.08) contrast(1.2)",
+                    filter: isOwned ? "none" : "brightness(0.08) contrast(1.2)",
                     transition: "filter 0.2s",
                   }}
                   onError={(e) => {
@@ -401,9 +399,7 @@ export function PokedexScreen({ allPokemon, unlockedIds, starterPokemon, onClose
                   height: 90,
                   imageRendering: "pixelated",
                   objectFit: "contain",
-                  filter: owned.has(selected.id)
-                    ? `drop-shadow(0 0 12px ${TC[selected.types[0]] || "#fff"}66)`
-                    : "brightness(0.15)",
+                  filter: owned.has(selected.id) ? "none" : "brightness(0.15)",
                 }}
                 onError={(e) => {
                   e.target.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${selected.id}.png`;

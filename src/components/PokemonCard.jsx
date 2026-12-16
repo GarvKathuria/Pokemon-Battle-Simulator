@@ -92,7 +92,6 @@ export function PokemonCard({ mon, onSelect, selected, unlocked, coins, onUnlock
           style={{
             width: "clamp(64px,11vw,84px)",
             imageRendering: "pixelated",
-            filter: `drop-shadow(0 0 8px ${col}88)`,
             display: "block",
           }}
         />

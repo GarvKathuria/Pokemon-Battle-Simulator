@@ -7,6 +7,23 @@ import { reportProgress, runLoader } from "./loader";
 import { fetchPokemonBatch } from "./services/pokeapi";
 import "./styles.css";
 
+// Hide any image that fails to load (instead of the browser's grey broken-image box).
+// Capture phase, because image load/error events don't bubble.
+document.addEventListener(
+  "error",
+  (e) => {
+    if (e.target instanceof HTMLImageElement) e.target.dataset.broken = "";
+  },
+  true,
+);
+document.addEventListener(
+  "load",
+  (e) => {
+    if (e.target instanceof HTMLImageElement) delete e.target.dataset.broken;
+  },
+  true,
+);
+
 // Real work behind the intro: preload the starter Pokémon (cached after the first visit).
 const work = fetchPokemonBatch(
   STARTER_CHOICES.map((s) => s.id),

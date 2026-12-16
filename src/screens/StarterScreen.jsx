@@ -172,7 +172,7 @@ export function StarterScreen({ onDone, allPokemon, onBack }) {
               </div>
               <img
                 src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`}
-                style={{ width: 64, imageRendering: "pixelated", filter: `drop-shadow(0 0 8px ${c}99)` }}
+                style={{ width: 64, imageRendering: "pixelated" }}
               />
               <div
                 style={{

@@ -139,7 +139,8 @@ export function PokemonSprite({ id, isPlayer, shake, hit, faint, isMega, isGiga,
     });
   }
 
-  let filter = "drop-shadow(0 0 14px rgba(255,255,255,0.22)) drop-shadow(0 6px 12px rgba(0,0,0,0.6))";
+  // Soft ground shadow only — no glow halo tracing the sprite outline
+  let filter = "drop-shadow(0 10px 6px rgba(0,0,0,0.35))";
   if (faint) filter = "grayscale(1) brightness(0.1)";
   else if (hit) filter = "brightness(10) saturate(0)";
   else if (isGiga)

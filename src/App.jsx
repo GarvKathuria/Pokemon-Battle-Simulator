@@ -3167,7 +3167,7 @@ export default function App() {
                       style={{
                         width: 44,
                         imageRendering: "pixelated",
-                        filter: "drop-shadow(0 0 12px #4FC3F7) brightness(1.2)",
+                        filter: "brightness(1.2)",
                         animation: "pulse 0.9s infinite",
                       }}
                     />
