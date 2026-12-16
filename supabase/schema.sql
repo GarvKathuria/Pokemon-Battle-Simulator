@@ -7,7 +7,6 @@ CREATE TABLE players (
   username    text NOT NULL,
   email       text,
   action      text,          -- 'register' | 'login' | 'guest'
-  pass_hash   text,          -- hashed password (never plain text)
   avatar      text,          -- emoji or '[built]'
   wins        int DEFAULT 0,
   losses      int DEFAULT 0,
@@ -49,3 +48,5 @@ CREATE VIEW top_players AS
   FROM players WHERE action IN ('register','login') GROUP BY username ORDER BY wins DESC LIMIT 50;
 CREATE VIEW registrations_per_day AS
   SELECT DATE(ts) as day, COUNT(*) as new_users FROM players WHERE action='register' GROUP BY day ORDER BY day DESC;
+
+-- After creating the tables, also run supabase/fix-2026-12.sql (leaderboard read access, IST views).
