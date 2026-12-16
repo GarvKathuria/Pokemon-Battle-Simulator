@@ -1,0 +1,172 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+body {
+  background: #05050d;
+  color: #fff;
+  font-family: "Press Start 2P", monospace;
+}
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #05050d;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 18px);
+  padding: 20px;
+  text-align: center;
+  font-family: "Press Start 2P", monospace;
+}
+#loading-icon {
+  font-size: clamp(36px, 9vw, 56px);
+  animation: ldp 1.5s ease-in-out infinite;
+}
+#lt {
+  font-size: clamp(13px, 3.2vw, 20px);
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #ff6b35, #ffd54f, #4fc3f7, #7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#ls {
+  font-size: clamp(8px, 1.6vw, 11px);
+  color: #444;
+  letter-spacing: 3px;
+}
+#lb {
+  width: clamp(200px, 55vw, 320px);
+  height: 7px;
+  background: #111;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #1a1a3a;
+}
+#lf {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #7c4dff, #4fc3f7, #ff6b35);
+  animation: ldf 4.5s ease forwards;
+}
+#lsub {
+  font-size: clamp(7px, 1.2vw, 9px);
+  color: #1a1a2a;
+  margin-top: 4px;
+  letter-spacing: 2px;
+}
+@keyframes ldf {
+  0% {
+    width: 0;
+  }
+  55% {
+    width: 72%;
+  }
+  85% {
+    width: 92%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+@keyframes ldp {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+@keyframes loginBlob1 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(5%, 8%) scale(1.15);
+  }
+}
+@keyframes loginBlob2 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-8%, 5%) scale(1.1);
+  }
+}
+@keyframes loginBlob3 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(6%, -6%) scale(1.2);
+  }
+}
+@keyframes floatParticle0 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-20px);
+  }
+}
+@keyframes floatParticle1 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-14px);
+  }
+}
+@keyframes floatParticle2 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-18px);
+  }
+}
+@keyframes floatParticle3 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #080816;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e1e32;
+  border-radius: 4px;
+}
+input,
+select,
+textarea {
+  outline: none !important;
+}
+select option {
+  background: #0a0a1a;
+  color: #ccc;
+}
