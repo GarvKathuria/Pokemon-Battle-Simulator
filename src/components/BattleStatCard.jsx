@@ -1,8 +1,16 @@
+import { StatusBadge } from "./BattleEffects";
 import { Badge, HPBar } from "./ui";
 import { LEGENDARY_IDS, TC } from "../data/constants";
 import { scaleStat } from "../game/combat";
 
-export function BattleStatCard({ mon, hp, maxHP, level, isMega, isGiga, exp }) {
+const SIDES = {
+  you: { label: "YOU", color: "#4FC3F7" },
+  enemy: { label: "ENEMY", color: "#EF5350" },
+  opponent: { label: "OPPONENT", color: "#EF5350" },
+};
+
+export function BattleStatCard({ mon, hp, maxHP, level, isMega, isGiga, exp, side, status }) {
+  const sideInfo = side ? SIDES[side] : null;
   const c = TC[mon.types[0]] || "#888";
   const isLeg = LEGENDARY_IDS.has(mon.id);
   const displayTypes = isMega && mon.megaTypes ? mon.megaTypes : mon.types;
@@ -49,6 +57,25 @@ export function BattleStatCard({ mon, hp, maxHP, level, isMega, isGiga, exp }) {
             pointerEvents: "none",
           }}
         />
+      )}
+      {sideInfo && (
+        <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6, minHeight: 16 }}>
+          <span
+            style={{
+              fontFamily: "'Press Start 2P',monospace",
+              fontSize: "9px",
+              letterSpacing: 2,
+              color: sideInfo.color,
+              background: `${sideInfo.color}26`,
+              border: `1px solid ${sideInfo.color}99`,
+              borderRadius: 5,
+              padding: "4px 8px",
+            }}
+          >
+            {sideInfo.label}
+          </span>
+          <StatusBadge status={status} />
+        </div>
       )}
       <div
         style={{

@@ -25,7 +25,6 @@ import { HistoryScreen } from "./screens/HistoryScreen";
 import {
   MatchupPreview,
   MegaEvolutionAnim,
-  StatusBadge,
   StreakBanner,
   WeatherBanner,
   WeatherCanvas,
@@ -3502,23 +3501,6 @@ export default function App() {
               ) : (
                 <div />
               )}
-              <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "8px", color: "#555" }}>
-                  YOU
-                </span>
-                <StatusBadge status={pStatus} />
-                <span
-                  style={{
-                    fontFamily: "'Press Start 2P',monospace",
-                    fontSize: "8px",
-                    color: "#555",
-                    marginLeft: 8,
-                  }}
-                >
-                  ENEMY
-                </span>
-                <StatusBadge status={eStatus} />
-              </div>
             </div>
             <div
               className="battle-arena"
@@ -3531,6 +3513,8 @@ export default function App() {
               }}
             >
               <BattleStatCard
+                side="you"
+                status={pStatus}
                 mon={pMon}
                 hp={pHP}
                 maxHP={pMaxHP}
@@ -3538,7 +3522,14 @@ export default function App() {
                 isMega={pMega}
                 isGiga={pGiga}
               />
-              <BattleStatCard mon={eMon} hp={eHP} maxHP={eMaxHP} level={eMon?._eLvl || 50} />
+              <BattleStatCard
+                side="enemy"
+                status={eStatus}
+                mon={eMon}
+                hp={eHP}
+                maxHP={eMaxHP}
+                level={eMon?._eLvl || 50}
+              />
             </div>
             <div
               style={{
@@ -4131,8 +4122,8 @@ export default function App() {
                 flexWrap: "wrap",
               }}
             >
-              <BattleStatCard mon={pMon} hp={pHP} maxHP={pMon.hp * 2} level={pLevel} />
-              <BattleStatCard mon={oppMon} hp={oppHP} maxHP={oppMon.hp * 2} level={50} />
+              <BattleStatCard side="you" mon={pMon} hp={pHP} maxHP={pMon.hp * 2} level={pLevel} />
+              <BattleStatCard side="opponent" mon={oppMon} hp={oppHP} maxHP={oppMon.hp * 2} level={50} />
             </div>
             <div
               style={{
