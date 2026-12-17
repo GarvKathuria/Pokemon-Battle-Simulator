@@ -3,9 +3,9 @@
  * Writes are fire-and-forget so gameplay never waits on them, but failures are logged
  * to the browser console (F12) with the reason, instead of being silently swallowed.
  */
-import { SUPA_KEY, SUPA_URL } from "../config";
+import { HAS_SUPABASE, SUPA_KEY, SUPA_URL } from "../config";
 
-export const SUPA_READY = SUPA_URL.includes("supabase.co") && !SUPA_URL.includes("YOUR_PROJECT");
+export const SUPA_READY = HAS_SUPABASE;
 
 export const supabaseHeaders = (): Record<string, string> => ({
   apikey: SUPA_KEY,

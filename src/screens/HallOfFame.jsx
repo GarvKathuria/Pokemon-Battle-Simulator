@@ -1,4 +1,4 @@
-import { SUPA_URL, SUPA_KEY } from "../config";
+import { HAS_SUPABASE, SUPA_KEY, SUPA_URL } from "../config";
 import { useEffect, useState } from "react";
 import { AvatarPreview } from "../components/Avatar";
 
@@ -13,6 +13,10 @@ export function HallOfFame({ onClose, currentName }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (!HAS_SUPABASE) {
+      setLoading(false);
+      return;
+    }
     const URL = SUPA_URL;
     const KEY = SUPA_KEY;
     const headers = { apikey: KEY, Authorization: `Bearer ${KEY}` };

@@ -1,4 +1,4 @@
-import { GOOGLE_CLIENT_ID } from "../config";
+import { GOOGLE_CLIENT_ID, HAS_GOOGLE } from "../config";
 import { useEffect, useState } from "react";
 import { AvatarPreview } from "../components/Avatar";
 import { supaGuest, supaLogin, supaRegister } from "../services/supabase";
@@ -165,7 +165,7 @@ export function CharacterScreen({ onDone, onBack }) {
   useEffect(() => {
     if (mode === "avatar") return;
     function initGoogle() {
-      if (!window.google?.accounts?.id) return;
+      if (!HAS_GOOGLE || !window.google?.accounts?.id) return;
       window.google.accounts.id.initialize({
         client_id: GOOGLE_CLIENT_ID,
         callback: handleGoogleCredential,

@@ -1,6 +1,8 @@
 # ⚡ Pokémon Battle Arena
 
-A full-featured browser-based Pokémon battle simulator built with React. Battle across all 9 generations, catch Pokémon, build your team, and climb the Hall of Fame ladder.
+A browser-based Pokémon battle simulator built with React and TypeScript. Battle across all 9 generations, catch and evolve Pokémon, conquer 8 regions in Story Mode, and climb the Hall of Fame.
+
+**▶ Play it live:** [pokemon-battle-simulator-xnmd.vercel.app](https://pokemon-battle-simulator-xnmd.vercel.app/)
 
 ![](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png)
 ![](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png)
@@ -13,59 +15,65 @@ A full-featured browser-based Pokémon battle simulator built with React. Battle
 
 ### Core Gameplay
 
-- **1,010 Pokémon** loaded live from PokéAPI — Generations I through IX (Kanto → Paldea)
-- **Turn-based battle system** with real type effectiveness, STAB bonuses, level scaling, and Gen-accurate damage formula
-- **Starter selection** — pick your first partner from 12 iconic starters across generations
-- **Pokémon ownership** — you only battle with Pokémon you've caught or unlocked. Catch new ones mid-battle using Poké Balls
+- **1,010 Pokémon** loaded live from PokéAPI, Generations I–IX (Kanto → Paldea), cached locally for fast repeat visits
+- **Turn-based battles** with the full 18-type effectiveness chart, STAB, level-scaled stats and the main-series damage formula
+- **29 starters** to choose from, covering every generation
+- **Catch Pokémon** mid-battle with Poké, Great, Ultra and Master Balls; you only battle with Pokémon you own
+- **EXP & evolution:** level up to 100, with 155 level-based evolutions and an evolution animation
+- **Legendaries:** 75 legendary Pokémon with boosted stats
+
+### Story Mode
+
+8 regions (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar), each with **8 Gym Leaders, the Elite 4 and a Champion**: 104 battles in total. Regions unlock one after another.
 
 ### Transformations
 
-- **Mega Evolution** — 46 Pokémon with unique mega forms, real sprite changes via PokémonDB, boosted stats and type overrides
-- **Gigantamax** — 20 Pokémon with G-Max forms, HP boost, unique G-Max moves (G-Max Wildfire, Volt Crash, etc.)
-- **Z-Moves** — all 18 types have Z-Moves with cinematic animations and massive power
+- **Mega Evolution:** 46 Mega forms with sprite changes, boosted stats and type overrides
+- **Gigantamax:** 23 G-Max forms with an HP boost and unique G-Max moves
+- **Z-Moves:** a Z-Move for each of the 18 types, with cinematic animations
 
 ### Battle Systems
 
-- **Weather system** — 7 weather conditions (Rain, Harsh Sun, Sandstorm, Hailstorm, Thunderstorm, Dense Fog, Clear) chosen randomly each battle. Animated particle effects render on canvas inside the arena
-- **Status effects** — Burn, Poison, Paralysis, Sleep, Freeze with chip damage, turn skips, and live status badges in the UI
-- **Type matchup preview** — hover any move button to see effectiveness before committing (💥 Super Effective, 😶 Not Very Effective, ❌ No Effect)
-- **Battle items** — Potions, Super/Hyper/Max Potions, Rare Candy, Poké Balls
-
-### Attack Animations
-
-18 unique pixel-art canvas animations — one per type. Fire: rolling fireballs with trails. Electric: zigzag lightning bolt. Ice: crystalline cross shards. Ghost: shadowy orb with wisps. Dragon: energy beam. And so on for all 18 types. Z-Moves, Mega, and G-Max moves get enhanced screen flash versions.
+- **Weather:** 7 conditions (Rain, Harsh Sun, Sandstorm, Hailstorm, Thunderstorm, Dense Fog, Clear) with animated canvas particles
+- **Status effects:** Burn, Poison, Paralysis, Sleep and Freeze, with chip damage, skipped turns and badges on each battle card
+- **Matchup preview:** hover a move to see its effectiveness before you commit
+- **Battle items:** Potions, Super/Hyper/Max Potions, Rare Candy, Poké Balls
+- **Smarter AI:** opponents score their moves by damage, type matchup and weather
+- **Attack animations:** 18 pixel-art canvas animations, one per type, with enhanced versions for Z-Moves, Mega and G-Max moves
 
 ### Progression
 
-- **Win streaks** — consecutive wins multiply coin rewards (×2 at 3 wins, ×3 at 5 wins) with a full-screen banner
-- **Coins** — earn by winning battles and completing challenges. Spend in the shop or to unlock Pokémon
-- **Daily challenges** — 3 fresh challenges every day. Examples: "Beat a Dragon-type", "Win without items", "Win using Mega Evolution", "Catch a Pokémon"
+- **Coins:** earn them by winning battles and completing challenges; spend them in the Shop or to unlock Pokémon
+- **Win streaks:** consecutive wins multiply coin rewards (×2 at 3 wins, ×3 at 5)
+- **Daily challenges:** 3 fresh challenges a day from a pool of 13, such as "Beat a Dragon-type" or "Win without items"
+- **Trades:** swap a Pokémon you own for a new one, for coins
 
 ### Screens
 
-| Screen         | Description                                                                        |
-| -------------- | ---------------------------------------------------------------------------------- |
-| Home           | Profile, coins, quick nav to all features, streak display, daily challenges teaser |
-| Pokédex        | All 1,010 Pokémon — owned in color, uncaught silhouetted. Completion % bar         |
-| Team Builder   | Manage up to 6 Pokémon from your caught collection                                 |
-| Shop           | Potions, Pokéballs, Z-Crystals, Mega Stones, Dynamax Bands, Rare Candy             |
-| Pokémon Center | Select individual Pokémon to heal with checkboxes, or heal all                     |
-| Trainer Card   | Avatar, tier badge, starter, W/L/streak/rank — shareable via clipboard             |
-| Hall of Fame   | Ranked ladder: Champion → Elite 4 → Gym Leader → Ace Trainer → Trainer → Rookie    |
-| Battle         | Full arena with weather, status, move hover preview, items, transformations        |
-
-### Multiplayer (coming soon)
-
-- A WebSocket server for real-time PvP lives in `server/`; the in-game lobby is not enabled yet
+| Screen         | Description                                                                     |
+| -------------- | ------------------------------------------------------------------------------- |
+| Login          | Email/username sign-in, Google sign-in, or play as a guest                      |
+| Home           | Profile, coins, streak, daily challenges and quick navigation                   |
+| Battle         | Arena with weather, status, move preview, items and transformations             |
+| Story Mode     | Region map with gyms, Elite 4 and Champions                                     |
+| Pokédex        | All 1,010 Pokémon: owned in colour, uncaught silhouetted, completion %          |
+| Team Builder   | Manage up to 6 Pokémon from your collection                                     |
+| Shop           | Potions, Poké Balls, Z-Crystals, Mega Stones, Dynamax Bands, Rare Candy         |
+| Pokémon Center | Heal individual Pokémon or your whole team                                      |
+| Trade          | Exchange Pokémon for coins                                                      |
+| Trainer Card   | Avatar, tier badge, starter, W/L, streak and rank, shareable                    |
+| Hall of Fame   | Ranked ladder: Champion → Elite 4 → Gym Leader → Ace Trainer → Trainer → Rookie |
+| Battle History | Your recent battles and results                                                 |
+| Profile        | Edit your name, avatar and account                                              |
 
 ### Character System
 
-- Username with validation and duplicate checking
-- **Avatar builder** — 30 emoji avatars OR custom face builder (10 hair styles, 9 hair colors, 5 face shapes, 8 skin tones, 8 eye options)
+- Username validation and duplicate checking
+- **Avatar builder:** emoji avatars or a custom face builder (hair style and colour, face shape, skin tone, eyes)
 
 ### Audio
 
-Original procedural music for every screen, generated live with the Web Audio API (zero audio files): a step sequencer with pads, bells, plucks, brass, bass and drums, shared reverb/delay, and crossfades between screens.
+Original music for every screen, generated live with the Web Audio API (no audio files). A step sequencer drives pads, bells, plucks, brass, bass and drums through shared reverb and echo, and tracks crossfade between screens and loop seamlessly.
 
 | Screen                  | Track                                      |
 | ----------------------- | ------------------------------------------ |
@@ -80,50 +88,33 @@ Original procedural music for every screen, generated live with the Web Audio AP
 | Gym leader / Legendary  | Faster, heavier boss theme                 |
 | Victory / Defeat        | Fanfare / sad jingle, then a looping theme |
 
----------------- | ------------------------------- |
-| Home | Warm peaceful overworld |
-| Select/Pokédex | Adventurous exploration |
-| Team Builder | Thoughtful strategic theme |
-| Shop | Upbeat market jingle |
-| Pokémon Center | Soft restorative chimes |
-| Battle | Intense chiptune at 188 BPM |
-| Victory / Defeat | Fanfare / Sad descending melody |
+### Loading Screen
+
+Pikachu runs along a progress bar driven by real loading progress, with rotating game tips and a "LET'S BATTLE!" finale.
 
 ---
 
 ## 🗂️ Code Structure
 
 ```
+├── public/                    ← Static assets (loading-screen sprite)
 ├── src/
-│   ├── main.jsx               ← Entry point
+│   ├── main.jsx               ← Entry point, loading screen, error boundary
 │   ├── App.jsx                ← Screen routing, battle flow, game state
-│   ├── config.ts              ← Env-driven config (WS, Supabase, Google, EmailJS)
+│   ├── loader.ts              ← Animated loading screen
+│   ├── config.ts              ← Reads all keys from env vars (.env / Vercel)
 │   ├── types/                 ← Domain model: Pokemon, Move, Weather, Gym, …
 │   ├── data/                  ← Typed game data: type chart, moves, story regions, weather, challenges
 │   ├── game/                  ← Pure battle logic: damage formula, type effectiveness, enemy AI
 │   ├── services/              ← PokéAPI client (cached) and Supabase analytics
-│   ├── audio/AudioEngine.ts   ← Procedural Web Audio music + SFX
+│   ├── audio/                 ← Synth, sequencer, per-screen themes, screen→music mapping
 │   ├── components/            ← Reusable UI: sprites, HP bars, attack animations, avatars
 │   └── screens/               ← Login, Starter, Story, Pokédex, Hall of Fame, Trade, Profile…
-├── server/                    ← Multiplayer WebSocket server (Node + ws)
-├── supabase/schema.sql        ← Database schema
+├── supabase/                  ← Database schema and migrations
 └── .github/workflows/ci.yml   ← Typecheck · lint · format · test · build on every push
 ```
 
-Game logic is pure and dependency-injected (e.g. `calcDmg(..., rng)`), so it is unit-tested deterministically with Vitest.
-
----
-
-## 🧪 Scripts
-
-| Command                     | What it does                             |
-| --------------------------- | ---------------------------------------- |
-| `npm run dev`               | Dev server at http://localhost:3000      |
-| `npm run build`             | Type-check + production build to `dist/` |
-| `npm test`                  | Unit tests (Vitest)                      |
-| `npm run lint` / `lint:fix` | ESLint (typescript-eslint, react-hooks)  |
-| `npm run format`            | Prettier                                 |
-| `npm run check`             | Everything CI runs                       |
+Game logic is pure and takes its randomness as a parameter (e.g. `calcDmg(..., rng)`), so the damage formula, AI and music data are unit-tested deterministically with Vitest.
 
 ---
 
@@ -132,42 +123,62 @@ Game logic is pure and dependency-injected (e.g. `calcDmg(..., rng)`), so it is 
 ```bash
 npm install
 npm run dev            # → http://localhost:3000
-
-# Multiplayer server (separate terminal)
-cd server && npm install && npm start   # → ws://localhost:3001
 ```
 
-`npm run build` outputs the production site to `dist/`. `npm run preview` serves that build locally.
+| Command                     | What it does                             |
+| --------------------------- | ---------------------------------------- |
+| `npm run dev`               | Dev server at http://localhost:3000      |
+| `npm run build`             | Type-check + production build to `dist/` |
+| `npm run preview`           | Serve the production build locally       |
+| `npm test`                  | Unit tests (Vitest)                      |
+| `npm run lint` / `lint:fix` | ESLint (typescript-eslint, react-hooks)  |
+| `npm run format`            | Prettier                                 |
+| `npm run check`             | Everything CI runs                       |
 
 ---
 
 ## 🌐 Deploying
 
-| Service                                                       | Hosts                          |
-| ------------------------------------------------------------- | ------------------------------ |
-| [Vercel](https://vercel.com)                                  | Frontend (Vite, auto-detected) |
-| [Railway](https://railway.app) / [Render](https://render.com) | `server/` WebSocket server     |
+The game is a static site hosted on [Vercel](https://vercel.com).
 
-1. Push to GitHub, import the repo in Vercel (framework: **Vite**, output: `dist`).
-2. Optional: deploy `server/` to Railway/Render (root directory `server`, start command `npm start`).
-3. In Vercel → Settings → Environment Variables set `VITE_WS_URL=wss://your-server-domain` and redeploy.
+1. Push to GitHub and import the repo in Vercel (framework: **Vite**, output: `dist`).
+2. In Vercel → Settings → Environment Variables, add:
 
-All other env vars in `.env.example` are optional — defaults live in `src/config.js`.
+| Variable                   | Used for                 |
+| -------------------------- | ------------------------ |
+| `VITE_SUPABASE_URL`        | Leaderboard + analytics  |
+| `VITE_SUPABASE_KEY`        | Supabase publishable key |
+| `VITE_GOOGLE_CLIENT_ID`    | Google Sign-In           |
+| `VITE_EMAILJS_SERVICE_ID`  | Email verification       |
+| `VITE_EMAILJS_TEMPLATE_ID` | Email verification       |
+| `VITE_EMAILJS_PUBLIC_KEY`  | Email verification       |
+
+For local development, put the same variables in a `.env` file in the project root (it is git-ignored). Any missing variable just switches that feature off, and the browser console lists what's missing.
+
+Every push to `main` redeploys automatically.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer        | Technology                    |
-| ------------ | ----------------------------- |
-| Frontend     | React 18 + Vite               |
-| Font         | Press Start 2P (Google Fonts) |
-| Audio        | Web Audio API                 |
-| Animations   | HTML5 Canvas                  |
-| Pokémon Data | [PokéAPI](https://pokeapi.co) |
-| Sprites      | PokeAPI sprites + PokémonDB   |
-| Multiplayer  | WebSocket (`ws` package)      |
-| Storage      | localStorage                  |
+| Layer        | Technology                                        |
+| ------------ | ------------------------------------------------- |
+| Frontend     | React 18 + TypeScript + Vite                      |
+| Quality      | ESLint, Prettier, Vitest, GitHub Actions          |
+| Audio        | Web Audio API (procedural synth + step sequencer) |
+| Animations   | HTML5 Canvas                                      |
+| Pokémon Data | [PokéAPI](https://pokeapi.co)                     |
+| Sprites      | PokéAPI sprites + PokémonDB                       |
+| Backend      | Supabase (leaderboard and analytics)              |
+| Storage      | localStorage                                      |
+| Hosting      | Vercel                                            |
+| Font         | Press Start 2P (Google Fonts)                     |
+
+---
+
+## 🗺️ Roadmap
+
+- Real-time multiplayer battles
 
 ---
 

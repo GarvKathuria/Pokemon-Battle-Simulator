@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { reportMissingEnv } from "./config";
 import { STARTER_CHOICES } from "./data/constants";
 import { reportProgress, runLoader } from "./loader";
 import { fetchPokemonBatch } from "./services/pokeapi";
@@ -24,6 +25,8 @@ document.addEventListener(
   },
   true,
 );
+
+reportMissingEnv();
 
 // Log Supabase connectivity (and the reason if it fails) to the browser console.
 supaHealthCheck();

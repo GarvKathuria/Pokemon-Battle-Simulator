@@ -1,4 +1,4 @@
-import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID } from "../config";
+import { EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, HAS_EMAILJS } from "../config";
 import { useState } from "react";
 import { AvatarPreview } from "../components/Avatar";
 import { ProfileAvatar } from "../components/ProfileAvatar";
@@ -206,7 +206,7 @@ export function ProfileScreen({ profile, onSave, onBack }) {
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     setSentCode(code);
     setVerifyField("email");
-    if (window.emailjs) {
+    if (HAS_EMAILJS && window.emailjs) {
       window.emailjs
         .send(
           EMAILJS_SERVICE_ID,
@@ -216,7 +216,7 @@ export function ProfileScreen({ profile, onSave, onBack }) {
             verification_code: code,
             username: profile?.name,
           },
-          "rUzcEDHNBzkCWPmBs",
+          EMAILJS_PUBLIC_KEY,
         )
         .catch(() => {});
     }
@@ -237,7 +237,7 @@ export function ProfileScreen({ profile, onSave, onBack }) {
     setVerifyField("password");
     const db = getDB();
     const entry = Object.values(db).find((u) => u.username === profile?.name);
-    if (window.emailjs && entry?.email) {
+    if (HAS_EMAILJS && window.emailjs && entry?.email) {
       window.emailjs
         .send(
           EMAILJS_SERVICE_ID,
@@ -247,7 +247,7 @@ export function ProfileScreen({ profile, onSave, onBack }) {
             verification_code: code,
             username: profile?.name,
           },
-          "rUzcEDHNBzkCWPmBs",
+          EMAILJS_PUBLIC_KEY,
         )
         .catch(() => {});
     }
